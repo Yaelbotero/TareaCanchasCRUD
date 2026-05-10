@@ -7,24 +7,30 @@ import controlador.ControladorCancha;
 import modelo.CanchaDAO;
 import vista.VistaCancha;
 
-/**
- *
- * @author cript
- */
 public class Ejemplojdbc {
 
     public static void main(String[] args) {
-        System.out.println("jdbc");
-        // 1. Instanciar la Vista
-        VistaCancha vista = new VistaCancha();
 
-        // 2. Instanciar el DAO (Modelo)
-        CanchaDAO dao = new CanchaDAO();
+        VistaCancha vista         = new VistaCancha();
+        CanchaDAO dao             = new CanchaDAO();
+        ControladorCancha control = new ControladorCancha(vista, dao);
 
-        // 3. Instanciar el Controlador pasándole la vista y el DAO
-        ControladorCancha controlador = new ControladorCancha(vista, dao);
+        boolean continuar = true;
 
-        // 4. Iniciar el proceso de registro
-        controlador.registrarNuevaCancha();
+        while (continuar) {
+            int opcion = vista.mostrarMenu();
+
+            switch (opcion) {
+                case 1 -> control.registrarNuevaCancha();
+                case 2 -> control.consultarTodasLasCanchas();
+                case 3 -> control.actualizarCancha();
+                case 4 -> control.eliminarCancha();
+                case 5 -> {
+                    vista.mostrarMensaje("¡Hasta luego!");
+                    continuar = false;
+                }
+                default -> vista.mostrarMensaje("Opción no válida. Intente de nuevo.");
+            }
+        }
     }
 }
